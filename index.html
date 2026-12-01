@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>दवाई और दर्द ट्रैकर · Medicine and Pain Tracker</title>
+<style>
+:root{--bg:#f6f4ee;--card:#fff;--ink:#14213d;--mut:#44505f;--line:#c9d1dc;--pri:#0b5cad;--onpri:#fff;--ok:#17703a;--okbg:#e2f4e8;--warn:#9a3412;--warnbg:#fdeee3;--bad:#b91c1c;--badbg:#fde8e8;--pl:#e6f0fb;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151c;--card:#1b232d;--ink:#f1f5f9;--mut:#b9c4d2;--line:#3a4654;--pri:#7dbcff;--onpri:#0b1220;--ok:#7be39a;--okbg:#173524;--warn:#ffb27a;--warnbg:#3a2414;--bad:#ff9a9a;--badbg:#3d1a1a;--pl:#1d3350;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10151c;--card:#1b232d;--ink:#f1f5f9;--mut:#b9c4d2;--line:#3a4654;--pri:#7dbcff;--onpri:#0b1220;--ok:#7be39a;--okbg:#173524;--warn:#ffb27a;--warnbg:#3a2414;--bad:#ff9a9a;--badbg:#3d1a1a;--pl:#1d3350;color-scheme:dark}
+*,*:before,*:after{box-sizing:inherit}
+html{font-size:20px;scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+@media(min-width:700px){html{font-size:22px}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari","Nirmala UI",Mukta,sans-serif;line-height:1.35}
+#app{max-width:760px;margin:0 auto;padding:12px 14px 120px}
+h1{font-size:1.35rem;margin:.2rem 0 .6rem}h2{font-size:1.2rem;margin:0 0 .5rem}p{margin:.4rem 0}
+small{display:block;font-size:.72em;font-weight:600}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:4px solid var(--pri);outline-offset:2px}
+.mut{color:var(--mut)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;margin:0 0 14px}
+.al{border-color:var(--bad);background:var(--badbg)}
+.btn{min-height:60px;padding:8px 16px;border-radius:14px;background:var(--pri);color:var(--onpri);font-weight:700;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none}
+.btn.sec{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.btn.bad{background:var(--badbg);color:var(--bad);border:2px solid var(--bad)}
+.btn[disabled]{opacity:.45;cursor:default}
+.big{width:100%;min-height:68px;font-size:1.2rem}
+.lang{display:flex;gap:8px;margin:6px 0 10px}
+.lang button{flex:1;min-height:52px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:700}
+.lang .on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+.dn{display:flex;align-items:center;gap:8px;margin:10px 0}.dn .btn{width:60px;padding:0;font-size:1.4rem}
+.dn>div{flex:1;text-align:center;font-weight:800;font-size:1.1rem}
+.tag{display:inline-block;background:var(--pri);color:var(--onpri);border-radius:999px;padding:0 12px;font-size:.8rem;margin-bottom:2px}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.slot.ok{border-color:var(--ok);background:var(--okbg)}.okt{color:var(--ok)}
+.row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:84px;padding:10px 12px;border:3px solid var(--line);border-radius:16px;background:var(--card);margin-top:10px}
+.row.on{border-color:var(--ok);background:var(--okbg)}
+.box{flex:none;width:48px;height:48px;border-radius:12px;border:4px solid var(--mut);display:grid;place-items:center;font-size:2rem;font-weight:900}
+.row.on .box{background:var(--ok);border-color:var(--ok);color:var(--card)}
+.rt{flex:1;display:block}.mn{display:block;font-size:1.15rem}
+.nt{display:block;font-size:.85rem;color:var(--mut)}.nt.ok{color:var(--ok);font-weight:700}
+.bd{display:inline-block;padding:1px 10px;border-radius:999px;font-weight:800;font-size:.8rem;margin-right:6px;border:2px solid currentColor}
+.bd.cr{color:var(--warn);background:var(--warnbg)}.bd.plain{color:var(--pri);background:var(--pl)}
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}
+@media(min-width:700px){.pg{grid-template-columns:repeat(6,1fr)}}
+.pg button{min-height:74px;border:4px solid var(--c);border-radius:16px;background:var(--card);font-size:1.8rem;font-weight:900}
+.pg .sel{background:var(--c);color:#fff}
+.pv{display:flex;align-items:center;gap:12px;margin:12px 0;padding:10px 14px;border:4px solid var(--c);border-radius:16px;font-size:1.3rem}.pv span{font-size:2.4rem}
+.pr{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:2px solid var(--line)}.pr div{flex:1;font-weight:700}.pr .btn{width:56px;min-height:52px;padding:0}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.tile{border:2px solid var(--line);border-radius:16px;padding:12px;background:var(--card);font-weight:700}.tile b{font-size:2rem;display:block}
+.ch{display:flex;align-items:flex-end;gap:3px;height:130px;border-bottom:3px solid var(--mut)}.ch i{flex:1;border-radius:4px 4px 0 0}
+.lb{display:flex;gap:3px;font-size:.6rem}.lb span{flex:1;text-align:center}
+.pm>div:first-child{display:flex;justify-content:space-between;margin:10px 0 4px}
+.bar{height:14px;background:var(--line);border-radius:7px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.fl{display:block;font-weight:700;margin:6px 0}
+.fl input,.fl select{display:block;width:100%;min-height:54px;margin-top:4px;padding:6px 10px;border:2px solid var(--line);border-radius:12px;background:var(--card)}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.st{display:flex;align-items:center;gap:10px;margin:8px 0}.st span{flex:1;font-weight:700}.st .btn{width:56px;padding:0;font-size:1.6rem}.st b{min-width:1.5em;text-align:center;font-size:1.4rem}
+.ck{display:flex;align-items:center;gap:10px;margin:8px 0;font-weight:700}.ck input{width:30px;height:30px;flex:none}
+#nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(760px,100%);display:flex;gap:4px;background:var(--card);border-top:3px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+#nav button{flex:1;min-height:68px;border-radius:14px;font-weight:800;font-size:.8rem;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#nav .on{background:var(--pri);color:var(--onpri)}.ic{font-size:1.4rem;line-height:1.1}
+</style>
+</head>
+<body>
+<div id="app"></div><nav id="nav"></nav>
+<script>
+(()=>{
+const SL=['m','a','n'],SI={m:'🌅',a:'☀️',n:'🌙'},FACE=['😀','🙂','😐','😣','😫'],PC=['#17703a','#4d7c0f','#a16207','#c2410c','#b91c1c'];
+const T={
+title:['दवाई और दर्द ट्रैकर','Medicine and Pain Tracker'],today:['आज','Today'],pain:['दर्द','Pain'],stats:['आँकड़े','Stats'],meds:['दवाइयाँ','Medicines'],
+m:['सुबह','Morning'],a:['दोपहर','Afternoon'],n:['रात','Night'],after:['खाने के बाद लें','Take after food'],tab:['गोली','tablet(s)'],
+all:['सब ली','Mark all taken'],done:['सब ली गईं ✓','All taken ✓'],taken:['ली गई','Taken'],swal:['पूरी निगलें, चबाएँ नहीं','Swallow whole, do not chew'],
+plain:['प्लेन (सादा)','PLAIN'],cr:['CR (धीमी रिलीज़)','CR (slow release)'],nomed:['कोई दवाई तय नहीं। “दवाइयाँ” में जोड़ें।','No medicines set. Add them in “Medicines”.'],
+over:['कार्बामाज़ेपीन की कुल मात्रा सामान्य सीमा 1200 mg/दिन से ज़्यादा है। पहले डॉक्टर से पूछें।','Carbamazepine total is above the usual 1200 mg/day. Check with the doctor first.'],
+lim:['सामान्य अधिकतम सीमा 1200 mg/दिन है। डॉक्टर के बताए अनुसार ही लें।','Usual maximum is 1200 mg/day. Follow the doctor’s instructions.'],
+wt:['चेतावनी के संकेत','Warning signs'],wx:['बुखार, गले में दर्द, त्वचा पर दाने, मुँह में छाले, आसानी से नीला निशान या खून बहना — तुरंत डॉक्टर को बताएँ। दवाई अचानक बंद न करें।','Fever, sore throat, skin rash, mouth ulcers, easy bruising or bleeding — tell the doctor straight away. Do not stop medicines suddenly.'],
+call:['डॉक्टर को फ़ोन करें','Call doctor'],painq:['अभी दर्द कितना है?','How much pain now?'],scale:['0 = दर्द नहीं, 10 = सबसे तेज़','0 = no pain, 10 = worst'],savep:['दर्द दर्ज करें','Save pain'],
+hist:['दर्ज किया गया दर्द','Pain records'],none:['अभी कोई रिकॉर्ड नहीं','No records yet'],
+p0:['दर्द नहीं','No pain'],p1:['हल्का','Mild'],p2:['मध्यम','Medium'],p3:['तेज़','Severe'],p4:['बहुत तेज़','Worst'],
+l7:['पिछले 7 दिन','Last 7 days'],l30:['पिछले 30 दिन','Last 30 days'],adh:['दवाई ली गई','Medicines taken'],fulld:['पूरी दवाई वाले दिन','Full-dose days'],avgp:['औसत दर्द','Average pain'],maxp:['सबसे तेज़ दर्द','Worst pain'],
+cha:['रोज़ की दवाई (%)','Daily medicines (%)'],chp:['रोज़ का सबसे तेज़ दर्द','Daily worst pain'],bym:['दवाई के अनुसार','By medicine'],nodata:['अभी डेटा नहीं — आज की दवाई टिक करें।','No data yet — tick today’s medicines.'],
+share:['डॉक्टर को भेजें / कॉपी','Share with doctor'],copied:['कॉपी हो गया ✓','Copied ✓'],local:['डेटा सिर्फ़ इसी फ़ोन/कंप्यूटर में सेव होता है।','Data is saved only on this phone/computer.'],
+pre:['ये दवाइयाँ 1 दिसंबर की पर्ची और दवाई-बिल से भरी गई हैं। डॉक्टर (8988841888) से पक्का करें, फिर यहाँ बदलें।','Pre-filled from the 1 Dec prescription and pharmacy bill. Confirm with the doctor (8988841888), then edit here.'],
+cbzt:['कार्बामाज़ेपीन कुल प्रतिदिन','Carbamazepine total per day'],name:['नाम','Name'],type:['प्रकार','Type'],on:['चालू','Active'],cbzl:['कार्बामाज़ेपीन (Tegrital/Tegretol)','Carbamazepine (Tegrital/Tegretol)'],
+del:['हटाएँ','Delete'],del2:['फिर छुएँ — हटाएँ','Tap again to delete'],add:['+ दवाई जोड़ें','+ Add medicine'],
+xt:['दर्द ज़्यादा हो तो','If pain is high'],xnp:['योजना तय नहीं। डॉक्टर से पूछकर “दवाइयाँ” टैब में भरें।','Plan not set. Ask the doctor and fill it in under “Medicines”.'],xtake:['अतिरिक्त खुराक ली','I took an extra dose'],xwait:['अगली अतिरिक्त खुराक इसके बाद:','Next extra dose after:'],xmax:['आज की अतिरिक्त खुराक की सीमा पूरी। डॉक्टर को फ़ोन करें।','Today’s extra-dose limit reached. Call the doctor.'],xlimit:['इससे कार्बामाज़ेपीन रोज़ की सीमा से ज़्यादा हो जाएगी। पहले डॉक्टर को फ़ोन करें।','This would pass the daily carbamazepine limit. Call the doctor first.'],
+xe:['अतिरिक्त खुराक की योजना','Extra-dose plan'],xh:['सिर्फ़ वही भरें जो डॉक्टर ने बताया है। सारे खाने भरने पर ही योजना चालू होगी।','Fill in only what the doctor told you. The plan switches on only when every box is filled.'],xm:['दवाई','Medicine'],xth:['दर्द इस स्तर (1–10) या ज़्यादा','Pain level (1–10) or more'],xq:['अतिरिक्त गोलियाँ','Extra tablets'],xg:['दो खुराक के बीच कम से कम (घंटे)','Minimum hours between extras'],xx:['दिन में अधिकतम अतिरिक्त खुराक','Max extra doses per day'],xl:['कार्बामाज़ेपीन रोज़ की सीमा (mg)','Daily carbamazepine limit (mg)'],
+bk:['बैकअप डाउनलोड करें','Download backup'],rs:['बैकअप से वापस लाएँ','Restore backup'],bkh:['फ़ोन बदलने या ब्राउज़र साफ़ करने से पहले बैकअप लें।','Take a backup before changing phone or clearing the browser.']};
+const pad=n=>String(n).padStart(2,'0'),key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),today=()=>key(new Date());
+const parse=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)},addDays=(k,n)=>{const d=parse(k);d.setDate(d.getDate()+n);return key(d)};
+const nowT=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DEF=()=>[{id:'a1',name:'Tegrital',mg:100,type:'plain',cbz:1,on:1,q:{m:1,a:1,n:1},note:['चबाने वाली गोली','Chewable tablet']},
+{id:'a2',name:'Tegrital',mg:300,type:'cr',cbz:1,on:1,q:{m:1,a:1,n:1}},
+{id:'a3',name:'Gabapin NT 200',mg:0,type:'plain',cbz:0,on:1,q:{m:0,a:0,n:1},note:['गैबापेंटिन + नॉर्ट्रिप्टिलीन','Gabapentin + Nortriptyline']}];
+let D;try{D=JSON.parse(localStorage.getItem('mt1'))}catch(e){}
+if(!D||!D.meds)D={meds:DEF(),log:{},lang:'both'};
+const PLAN0=()=>({med:'',thr:0,q:0,gap:0,mx:0,lim:1200});D.plan=D.plan||PLAN0();
+const save=()=>{try{localStorage.setItem('mt1',JSON.stringify(D))}catch(e){}};
+let S={tab:'today',day:today(),sel:null,rng:7,msg:'',arm:null};
+const t=(k,i)=>{const[h,e]=T[k];return D.lang==='hi'?h:D.lang==='en'?e:i?h+' / '+e:h+'<small>'+e+'</small>'};
+const tx=k=>D.lang==='en'?T[k][1]:T[k][0];
+const M=id=>D.meds.find(m=>m.id===id),nm=m=>(m.name||'—')+(m.type==='cr'?' CR':'')+(m.mg?' '+m.mg+' mg':'');
+const curDue=()=>{const o=[];D.meds.forEach(m=>{if(m.on)SL.forEach(s=>{if(m.q[s]>0)o.push(m.id+':'+s)})});return o};
+const rec=d=>D.log[d]||(D.log[d]={due:curDue(),taken:{},pain:[]}),dueOf=d=>D.log[d]?D.log[d].due:curDue();
+const cbzTot=()=>D.meds.reduce((s,m)=>s+(m.on&&m.cbz?m.mg*(m.q.m+m.q.a+m.q.n):0),0);
+const refresh=()=>{const r=D.log[today()];if(r){const c=curDue();Object.keys(r.taken).forEach(k=>{if(!c.includes(k))c.push(k)});r.due=c}};
+const band=v=>v===0?0:v<=3?1:v<=6?2:v<=8?3:4;
+const fd=(k,l)=>parse(k).toLocaleDateString(l==='hi'?'hi-IN-u-nu-latn':'en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const dl=k=>{const h=fd(k,'hi'),e=fd(k,'en');return D.lang==='hi'?h:D.lang==='en'?e:h+'<small>'+e+'</small>'};
+const nt=m=>m.type==='cr'?t('swal',1):m.note?(D.lang==='hi'?m.note[0]:D.lang==='en'?m.note[1]:m.note.join(' / ')):'';
+const header=()=>`<header><h1>${t('title')}</h1><div class="lang">${[['hi','हिन्दी'],['en','English'],['both','दोनों / Both']].map(([l,n])=>`<button class="${D.lang===l?'on':''}" data-a="lg" data-l="${l}">${n}</button>`).join('')}</div></header>`;
+const dayNav=()=>`<div class="dn"><button class="btn sec" data-a="d" data-n="-1" aria-label="Previous day">◀</button><div>${S.day===today()?`<span class="tag">${t('today',1)}</span>`:''}${dl(S.day)}</div><button class="btn sec" data-a="d" data-n="1" ${S.day>=today()?'disabled':''} aria-label="Next day">▶</button></div>`;
+const bi=(h,e,i)=>D.lang==='hi'?h:D.lang==='en'?e:i?h+' / '+e:h+'<small>'+e+'</small>';
+const planOK=()=>{const p=D.plan;return !!(p.med&&M(p.med)&&p.thr>0&&p.q>0&&p.gap>0&&p.mx>0)};
+function xState(){const p=D.plan,r=D.log[today()],ex=(r&&r.extra)||[],m=M(p.med),L=p.lim||1200;
+ if(ex.length>=p.mx)return{no:'xmax'};
+ if(ex.length){const[h,mi]=ex[ex.length-1].t.split(':').map(Number),nx=h*60+mi+p.gap*60,n=new Date();if(n.getHours()*60+n.getMinutes()<nx)return{no:'xwait',at:pad(Math.floor(nx/60)%24)+':'+pad(nx%60)}}
+ if(m&&m.cbz&&cbzTot()+ex.reduce((s,x)=>{const y=M(x.id);return s+(y&&y.cbz?y.mg*x.q:0)},0)+m.mg*p.q>L)return{no:'xlimit'};
+ return{}}
+function xCard(){
+ const p=D.plan,td=S.day===today();
+ if(!planOK())return`<section class="card"><h2>💊 ${t('xt')}</h2><p>${t('xnp',1)}</p></section>`;
+ const r=D.log[S.day]||{pain:[]},ex=r.extra||[],n=esc(nm(M(p.med))),hi=td&&r.pain.length&&r.pain[r.pain.length-1].v>=p.thr,s=td?xState():{};
+ return`<section class="card ${hi?'al':''}"><h2>💊 ${t('xt')}</h2><p><b>${bi(`दर्द ${p.thr}/10 या ज़्यादा हो तो ${n} की ${p.q} अतिरिक्त गोली लें। दो खुराक के बीच कम से कम ${p.gap} घंटे रुकें। दिन में अधिकतम ${p.mx} अतिरिक्त खुराक।`,`If pain is ${p.thr}/10 or more, take ${p.q} extra tablet(s) of ${n}. Wait at least ${p.gap} hours between extra doses. Maximum ${p.mx} extra doses a day.`)}</b></p>`+
+ (td?`${s.no?`<p>⚠ ${s.no==='xwait'?t('xwait',1)+' '+s.at:t(s.no,1)}</p>`:''}<button class="btn big" data-a="xt" ${s.no?'disabled':''}>${t('xtake',1)}</button>${s.no==='xmax'||s.no==='xlimit'?`<a class="btn sec big" style="margin-top:10px" href="tel:8988841888">📞 ${t('call',1)}</a>`:''}`:'')+
+ ex.map((x,i)=>`<div class="pr"><span class="bd plain">+${x.q}</span><div>${x.t} · ${esc(nm(M(x.id)||{name:'?',type:'plain',mg:0}))}</div><button class="btn bad" data-a="xd" data-i="${i}" aria-label="Delete">✕</button></div>`).join('')+'</section>'}
+function xEdit(){const p=D.plan,nf=(f,k)=>`<label class="fl">${t(k,1)}<input data-p="${f}" type="number" inputmode="numeric" min="0" value="${p[f]||''}"></label>`;
+ return`<section class="card" style="margin-top:14px"><h2>${t('xe',1)}</h2><p class="mut">${t('xh',1)}</p><label class="fl">${t('xm',1)}<select data-p="med"><option value="">—</option>${D.meds.map(m=>`<option value="${m.id}" ${p.med===m.id?'selected':''}>${esc(nm(m))}</option>`).join('')}</select></label>${nf('thr','xth')}${nf('q','xq')}${nf('gap','xg')}${nf('mx','xx')}${nf('lim','xl')}</section><section class="card"><p class="mut">${t('bkh',1)}</p><button class="btn big" data-a="bk">${t('bk',1)}</button><label class="btn sec big" style="margin-top:10px">${t('rs',1)}<input type="file" accept=".json,application/json" data-a2="rs" hidden></label></section>`}
+function vToday(){
+ const due=dueOf(S.day),r=D.log[S.day]||{taken:{}};let h=dayNav(),any=false;
+ if(cbzTot()>1200)h+=`<div class="card al"><b>⚠ ${t('over',1)}</b></div>`;
+ SL.forEach(s=>{const rows=D.meds.filter(m=>due.includes(m.id+':'+s));if(!rows.length)return;any=true;
+  const done=rows.every(m=>r.taken[m.id+':'+s]);
+  h+=`<section class="card slot ${done?'ok':''}"><div class="sh"><h2>${SI[s]} ${t(s)}</h2>${done?`<b class="okt">${t('done',1)}</b>`:`<button class="btn sec" data-a="all" data-s="${s}">${t('all')}</button>`}</div><div class="mut">${t('after',1)}</div>`;
+  rows.forEach(m=>{const k=m.id+':'+s,tk=r.taken[k],n=nt(m);
+   h+=`<button class="row ${tk?'on':''}" data-a="tk" data-k="${k}" role="checkbox" aria-checked="${!!tk}"><span class="box">${tk?'✓':''}</span><span class="rt"><b class="mn">${esc(nm(m))}</b><span><span class="bd ${m.type}">${m.type==='cr'?t('cr',1):t('plain',1)}</span><b>${m.q[s]} ${t('tab',1)}</b></span>${n?`<span class="nt">${n}</span>`:''}${tk?`<span class="nt ok">${t('taken',1)}${/:/.test(tk)?' '+tk:''}</span>`:''}</span></button>`});
+  h+='</section>'});
+ if(!any)h+=`<div class="card">${t('nomed')}</div>`;
+ return h+`<section class="card"><h2>🚨 ${t('wt')}</h2><p>${t('wx')}</p><a class="btn" href="tel:8988841888">📞 ${t('call',1)}</a></section>`}
+function vPain(){
+ const r=D.log[S.day]||{pain:[]};let h=dayNav()+`<section class="card"><h2>${t('painq')}</h2><div class="mut">${t('scale',1)}</div><div class="pg">`;
+ for(let v=0;v<=10;v++)h+=`<button data-a="sel" data-v="${v}" class="${S.sel===v?'sel':''}" style="--c:${PC[band(v)]}" aria-pressed="${S.sel===v}">${v}</button>`;
+ h+='</div>';if(S.sel!=null){const b=band(S.sel);h+=`<div class="pv" style="--c:${PC[b]}"><span>${FACE[b]}</span><div><b>${S.sel}/10</b> · ${t('p'+b,1)}</div></div>`}
+ h+=`<button class="btn big" data-a="sp" ${S.sel==null?'disabled':''}>${t('savep')}</button></section>${xCard()}<section class="card"><h2>${t('hist')}</h2>`;
+ h+=r.pain.length?r.pain.map((p,i)=>({p,i})).reverse().map(({p,i})=>`<div class="pr"><span class="bd" style="color:${PC[band(p.v)]}">${p.v}/10</span><div>${p.t} ${t('p'+band(p.v),1)}</div><button class="btn bad" data-a="dp" data-i="${i}" aria-label="Delete">✕</button></div>`).join(''):`<p class="mut">${t('none',1)}</p>`;
+ return h+'</section>'}
+function stats(n){
+ const t0=today(),first=Object.keys(D.log).sort()[0]||t0,days=[];for(let i=n-1;i>=0;i--){const d=addDays(t0,-i);if(d>=first)days.push(d)}
+ let td=0,tt=0,full=0,P=[];const pm={},sm=a=>a.reduce((x,y)=>x+y,0);
+ const rows=days.map(d=>{const r=D.log[d],due=dueOf(d),tk=r?due.filter(k=>r.taken[k]):[],pv=r?r.pain.map(p=>p.v):[];
+  td+=due.length;tt+=tk.length;if(due.length&&tk.length===due.length)full++;P=P.concat(pv);
+  due.forEach(k=>{const id=k.split(':')[0];(pm[id]=pm[id]||[0,0])[0]++;if(r&&r.taken[k])pm[id][1]++});
+  return{d,n:due.length,t:tk.length,mx:pv.length?Math.max(...pv):null}});
+ return{rows,td,tt,full,pm,avg:P.length?sm(P)/P.length:null,mx:P.length?Math.max(...P):null}}
+function vStats(){
+ const s=stats(S.rng),A=s.td?Math.round(100*s.tt/s.td):null,lb=s.rows.map((r,i)=>`<span>${S.rng===7||i%5===0?+r.d.slice(8):''}</span>`).join('');
+ let h=`<div class="lang">${[7,30].map(n=>`<button class="${S.rng===n?'on':''}" data-a="rg" data-n="${n}">${t('l'+n,1)}</button>`).join('')}</div><div class="tiles">`+
+ [['adh',A==null?'–':A+'%'],['fulld',s.full+'/'+s.rows.length],['avgp',s.avg==null?'–':s.avg.toFixed(1)],['maxp',s.mx==null?'–':s.mx+'/10']].map(([k,v])=>`<div class="tile"><b>${v}</b>${t(k)}</div>`).join('')+'</div>';
+ h+=`<section class="card"><h2>${t('cha')}</h2><div class="ch">`+s.rows.map(r=>{const p=r.n?r.t/r.n:0;return`<i style="height:${Math.max(p*100,3)}%;background:${p>=1?'var(--ok)':p>=.5?'#a16207':'var(--bad)'}"></i>`}).join('')+`</div><div class="lb">${lb}</div></section>`;
+ h+=`<section class="card"><h2>${t('chp')}</h2><div class="ch">`+s.rows.map(r=>r.mx==null?'<i style="height:3px;background:var(--line)"></i>':`<i style="height:${Math.max(r.mx*10,4)}%;background:${PC[band(r.mx)]}"></i>`).join('')+`</div><div class="lb">${lb}</div></section>`;
+ const pl=D.meds.filter(m=>s.pm[m.id]).map(m=>{const[a,b]=s.pm[m.id],p=Math.round(100*b/a);return`<div class="pm"><div><b>${esc(nm(m))}</b><b>${p}%</b></div><div class="bar"><i style="width:${p}%"></i></div></div>`}).join('');
+ return h+`<section class="card"><h2>${t('bym')}</h2>${pl||`<p>${t('nodata',1)}</p>`}</section><button class="btn big" data-a="sh">${S.msg?t('copied',1):t('share',1)}</button><p class="mut">${t('local',1)}</p>`}
+function summary(){const s=stats(S.rng);return['Medicine and pain summary - last '+S.rng+' days','Medicines taken: '+(s.td?Math.round(100*s.tt/s.td)+'%':'-')+' ('+s.tt+'/'+s.td+' doses)','Pain: average '+(s.avg==null?'-':s.avg.toFixed(1))+'/10, worst '+(s.mx==null?'-':s.mx+'/10')].concat(s.rows.map(r=>r.d+': doses '+r.t+'/'+r.n+', worst pain '+(r.mx==null?'-':r.mx))).join('\n')}
+function vMeds(){
+ const tot=cbzTot();let h=`<div class="card mut">${t('pre',1)}</div><div class="card ${tot>1200?'al':''}"><b>${t('cbzt',1)}: ${tot} mg</b><p>${tot>1200?'⚠ '+t('over',1):t('lim',1)}</p></div>`;
+ D.meds.forEach(m=>{h+=`<section class="card"><label class="fl">${t('name',1)}<input data-f="name" data-id="${m.id}" value="${esc(m.name)}"></label><div class="fr"><label class="fl">mg<input data-f="mg" data-id="${m.id}" type="number" inputmode="numeric" min="0" value="${m.mg}"></label><label class="fl">${t('type',1)}<select data-f="type" data-id="${m.id}"><option value="plain" ${m.type==='plain'?'selected':''}>${t('plain',1)}</option><option value="cr" ${m.type==='cr'?'selected':''}>${t('cr',1)}</option></select></label></div>`+
+  SL.map(s=>`<div class="st"><span>${SI[s]} ${t(s,1)}</span><button class="btn sec" data-a="q" data-id="${m.id}" data-s="${s}" data-n="-1" aria-label="Less">−</button><b>${m.q[s]}</b><button class="btn sec" data-a="q" data-id="${m.id}" data-s="${s}" data-n="1" aria-label="More">+</button></div>`).join('')+
+  `<label class="ck"><input type="checkbox" data-f="on" data-id="${m.id}" ${m.on?'checked':''}>${t('on',1)}</label><label class="ck"><input type="checkbox" data-f="cbz" data-id="${m.id}" ${m.cbz?'checked':''}>${t('cbzl',1)}</label><button class="btn bad" data-a="rm" data-id="${m.id}">${S.arm===m.id?t('del2',1):t('del',1)}</button></section>`});
+ return h+`<button class="btn big" data-a="add">${t('add',1)}</button>`+xEdit()}
+function render(){
+ $a.innerHTML=header()+{today:vToday,pain:vPain,stats:vStats,meds:vMeds}[S.tab]();
+ $n.innerHTML=[['today','🏠'],['pain','😣'],['stats','📊'],['meds','💊']].map(([k,i])=>`<button data-a="tab" data-t="${k}" class="${S.tab===k?'on':''}" aria-label="${tx(k)}"><span class="ic">${i}</span>${t(k)}</button>`).join('')}
+const $a=document.getElementById('app'),$n=document.getElementById('nav');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,d=b.dataset;if(a!=='rm')S.arm=null;
+ if(a==='tab'){S.tab=d.t;scrollTo(0,0)}
+ else if(a==='lg'){D.lang=d.l;save()}
+ else if(a==='d'){const nd=addDays(S.day,+d.n);if(nd<=today())S.day=nd}
+ else if(a==='tk'){const r=rec(S.day);if(r.taken[d.k])delete r.taken[d.k];else r.taken[d.k]=S.day===today()?nowT():'y';save()}
+ else if(a==='all'){const r=rec(S.day);dueOf(S.day).filter(k=>k.endsWith(':'+d.s)).forEach(k=>{if(!r.taken[k])r.taken[k]=S.day===today()?nowT():'y'});save()}
+ else if(a==='sel'){S.sel=+d.v}
+ else if(a==='sp'){if(S.sel!=null){rec(S.day).pain.push({t:S.day===today()?nowT():'',v:S.sel});S.sel=null;save()}}
+ else if(a==='dp'){rec(S.day).pain.splice(+d.i,1);save()}
+ else if(a==='rg'){S.rng=+d.n}
+ else if(a==='q'){const m=M(d.id);m.q[d.s]=Math.min(4,Math.max(0,m.q[d.s]+ +d.n));refresh();save()}
+ else if(a==='add'){D.meds.push({id:'m'+Date.now().toString(36),name:'',mg:0,type:'plain',cbz:0,on:1,q:{m:0,a:0,n:0}});save()}
+ else if(a==='rm'){if(S.arm===d.id){D.meds=D.meds.filter(x=>x.id!==d.id);S.arm=null;refresh();save()}else S.arm=d.id}
+ else if(a==='xt'){if(S.day===today()&&planOK()&&!xState().no){const r=rec(S.day);(r.extra=r.extra||[]).push({t:nowT(),id:D.plan.med,q:D.plan.q});save()}}
+ else if(a==='xd'){const r=rec(S.day);(r.extra||[]).splice(+d.i,1);save()}
+ else if(a==='bk'){const u=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'})),l=document.createElement('a');l.href=u;l.download='medicine-tracker-backup-'+today()+'.json';l.click();setTimeout(()=>URL.revokeObjectURL(u),2000);return}
+ else if(a==='sh'){const x=summary();(navigator.share?navigator.share({text:x}):Promise.reject()).catch(er=>{if(er&&er.name==='AbortError')return;return navigator.clipboard.writeText(x).then(()=>{S.msg=1;render();setTimeout(()=>{S.msg='';render()},2000)})}).catch(()=>{});return}
+ render()});
+document.addEventListener('change',e=>{const el=e.target,pk=el.dataset.p;if(pk){D.plan[pk]=pk==='med'?el.value:Math.max(0,+el.value||0);save();render();return}
+ if(el.dataset.a2==='rs'){const fl=el.files[0];if(fl)fl.text().then(x=>{const j=JSON.parse(x);if(j&&j.meds&&j.log){D=j;D.plan=D.plan||PLAN0();save();render()}}).catch(()=>{});return}
+ const f=e.target.dataset.f;if(!f)return;const m=M(e.target.dataset.id);if(!m)return;const v=e.target.type==='checkbox'?(e.target.checked?1:0):e.target.value;
+ m[f]=f==='mg'?Math.max(0,parseInt(v)||0):f==='name'?String(v).trim().slice(0,40):v;refresh();save();render()});
+render();
+})();
+</script>
+</body>
+</html>
